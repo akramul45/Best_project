@@ -1114,7 +1114,16 @@
     .details-overlay.active #details-card.details-popup {
       transform: scale(1) translateY(0);
     }
-
+#details-card.details-popup::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('frame.png') center / 100% 100% no-repeat;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 2;
+}
+    
 
     .sl-circle {
       width: 82px;
