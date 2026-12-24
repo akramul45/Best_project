@@ -21,6 +21,8 @@
       --surface-alt: #f8fafc;
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
+      --border-header: rgba(0, 0, 0, 0.95);
+      
       --text: #0f172a;
       --text-secondary: #475569;
       --text-muted: #64748b;
@@ -74,7 +76,9 @@
       --bg-subtle: #111827;
       --surface: #1e293b;
       --surface-alt: #0f172a;
-      --border: rgba(255, 255, 255, 1);
+      --border: rgba(255, 255, 255, 0.2);
+      --border-header: rgba(255, 255, 255, 0.95);
+      
       --border-strong: rgba(148, 163, 184, 0.28);
       --text: #f1f5f9;
       --text-secondary: #cbd5e1;
@@ -357,7 +361,7 @@
       background: var(--header-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-header);
       box-shadow: var(--shadow-sm);
     }
 
