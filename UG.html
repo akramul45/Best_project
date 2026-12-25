@@ -1,0 +1,2653 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#059669">
+  <title>ইউজার গাইড - ভোটার তালিকা সেবা | ধানখোলা ইউনিয়ন</title>
+  <style>
+    @font-face {
+      font-family: 'Kalpurush';
+      src: url('kalpurush.ttf');
+      font-display: swap;
+    }
+
+    /* ======================== থিম ও কালার সিস্টেম (মূল অ্যাপের সাথে সামঞ্জস্যপূর্ণ) ======================== */
+    :root {
+      --bg: #f1f5f9;
+      --bg-subtle: #e2e8f0;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --border-header: rgba(0, 0, 0, 0.95);
+
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --primary: #059669;
+      --primary-hover: #047857;
+      --primary-soft: rgba(5, 150, 105, 0.1);
+      --primary-border: rgba(5, 150, 105, 0.25);
+
+      --accent: #d97706;
+      --accent-soft: rgba(217, 119, 6, 0.12);
+      --accent-border: rgba(217, 119, 6, 0.3);
+
+      --male: #2563eb;
+      --male-soft: rgba(37, 99, 235, 0.12);
+      --female: #db2777;
+      --female-soft: rgba(219, 39, 119, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --warning: #b45309;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+
+      /* ফ্রেমযুক্ত বক্স ও পপ-আপ কার্ড থিম (লাইট মোড) */
+      --popup-bg: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      --popup-border: rgba(14, 165, 233, 0.3);
+      --popup-sl-bg: #f0f9ff;
+      --popup-sl-border: #0284c7;
+      --popup-sl-glow: rgba(2, 132, 199, 0.22);
+      --popup-link: #0284c7;
+      --popup-line: #cbd5e1;
+      --popup-nid-bg: #fffbeb;
+      --popup-nid-border: rgba(217, 119, 6, 0.38);
+      --popup-nid-shadow: inset 0 0 18px rgba(217, 119, 6, 0.08);
+      --popup-nid-accent: #d97706;
+
+      --header-bg: rgba(255, 255, 255, 0.88);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.16);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 999px;
+      --header-h: 64px;
+      --font-scale: 1;
+    }
+
+    [data-theme="dark"] {
+      --bg: #000000;
+      --bg-subtle: #111827;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --border: rgba(255, 255, 255, 0.2);
+      --border-header: rgba(255, 255, 255, 0.95);
+
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --primary-soft: rgba(16, 185, 129, 0.14);
+      --primary-border: rgba(16, 185, 129, 0.3);
+
+      --accent: #fbbf24;
+      --accent-soft: rgba(251, 191, 36, 0.12);
+      --accent-border: rgba(251, 191, 36, 0.32);
+
+      --male: #60a5fa;
+      --male-soft: rgba(96, 165, 250, 0.16);
+      --female: #f472b6;
+      --female-soft: rgba(244, 114, 182, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.14);
+
+      --popup-bg: linear-gradient(180deg, #1b283b 0%, #0d1526 100%);
+      --popup-border: rgba(56, 189, 248, 0.24);
+      --popup-sl-bg: #0b1628;
+      --popup-sl-border: #38bdf8;
+      --popup-sl-glow: rgba(56, 189, 248, 0.38);
+      --popup-link: #38bdf8;
+      --popup-line: #334155;
+      --popup-nid-bg: #040914;
+      --popup-nid-border: rgba(245, 158, 11, 0.34);
+      --popup-nid-shadow: inset 0 0 24px rgba(0, 0, 0, 0.65);
+      --popup-nid-accent: #f59e0b;
+
+      --header-bg: rgba(1, 2, 4, 0.75);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 26px -6px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Kalpurush', 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      line-height: 1.65;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* ======================== স্লিম স্টিকি হেডার (নারী/পুরুষ টগল ছাড়া) ======================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--header-h);
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-header);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .site-logo {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .status-dot.offline {
+      background: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    /* ======================== সাইড ড্রয়ার মেনু (অক্ষুণ্ণ) ======================== */
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(3px);
+      z-index: 1100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .nav-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .side-menu {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 280px;
+      max-width: 85vw;
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      z-index: 1200;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 18px;
+    }
+
+    .side-menu.active {
+      transform: translateX(0);
+    }
+
+    .menu-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-brand {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .menu-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 12px;
+      margin-bottom: 4px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.98rem;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-item.active {
+      border: 1px solid var(--primary-border);
+    }
+
+    .nav-item.danger {
+      color: var(--danger);
+      margin-top: auto;
+      border: 1px solid rgba(220, 38, 38, 0.18);
+      background: var(--danger-soft);
+    }
+
+    .nav-item.danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .font-control-row {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .font-control-btns {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .font-btn {
+      width: 34px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .font-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* ======================== মূল কন্টেইনার ======================== */
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 22px auto 38px;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    /* ======================== ফ্রেমযুক্ত ডেকোরেটিভ বক্স (frame.png) ======================== */
+    .framed-box {
+      position: relative;
+      background: var(--popup-bg);
+      border: 2px dotted #000099;
+      border-radius: 20px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    [data-theme="dark"] .framed-box {
+      border-color: rgba(56, 189, 248, 0.48);
+    }
+
+    .framed-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('frame.png') center / 100% 100% no-repeat;
+      mix-blend-mode: screen;
+      filter: drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.55));
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .framed-box > * {
+      position: relative;
+      z-index: 3;
+    }
+
+    /* ======================== হিরো ব্যানার ======================== */
+    .hero-box {
+      text-align: center;
+      padding: 36px 28px;
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 55%, #1e293b 100%);
+      color: #f8fafc;
+      border: 2px dotted rgba(251, 191, 36, 0.55);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: var(--radius-full);
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .hero-desc {
+      max-width: 660px;
+      margin: 0 auto 18px;
+      font-size: 0.98rem;
+      color: #cbd5e1;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 20px;
+      border-radius: var(--radius-full);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .hero-btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      box-shadow: 0 6px 18px -4px rgba(16, 185, 129, 0.5);
+    }
+
+    .hero-btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* ======================== সূচিপত্র (Quick Jump) ======================== */
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .toc-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 8px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .toc-num {
+      min-width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* ======================== গাইড সেকশন কার্ড ======================== */
+    .guide-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+      scroll-margin-top: calc(var(--header-h) + 16px);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-icon.amber {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .section-icon.blue {
+      background: var(--male-soft);
+      border-color: rgba(37, 99, 235, 0.28);
+      color: var(--male);
+    }
+
+    .section-icon.pink {
+      background: var(--female-soft);
+      border-color: rgba(219, 39, 119, 0.28);
+      color: var(--female);
+    }
+
+    .section-icon.red {
+      background: var(--danger-soft);
+      border-color: rgba(220, 38, 38, 0.25);
+      color: var(--danger);
+    }
+
+    .section-step {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.3px;
+    }
+
+    .section-title {
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .section-lead {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    /* ধাপ তালিকা */
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .step-badge {
+      min-width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #047857);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-content strong {
+      color: var(--text);
+    }
+
+    .step-content p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* ফিচার গ্রিড */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .feature-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .feature-card h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    /* নোট / টিপস বক্স */
+    .tip-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--text);
+      font-size: 0.91rem;
+      margin-top: 14px;
+    }
+
+    .tip-box.warning {
+      background: var(--warning-soft);
+      border-color: var(--accent-border);
+    }
+
+    .tip-box.danger {
+      background: var(--danger-soft);
+      border-color: rgba(220, 38, 38, 0.25);
+    }
+
+    .tip-box svg {
+      color: var(--primary);
+      margin-top: 3px;
+    }
+
+    .tip-box.warning svg { color: var(--accent); }
+    .tip-box.danger svg { color: var(--danger); }
+
+    /* UI ডেমো পিল / চিপস */
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px dashed var(--border-strong);
+    }
+
+    .demo-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 30px;
+      padding: 0 13px;
+      border-radius: var(--radius-full);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .demo-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .demo-pill.male {
+      background: var(--male);
+      border-color: var(--male);
+      color: #fff;
+    }
+
+    .demo-pill.female {
+      background: var(--female);
+      border-color: var(--female);
+      color: #fff;
+    }
+
+    .demo-pill.warn {
+      background: var(--warning-soft);
+      border-color: var(--accent);
+      color: var(--warning);
+    }
+
+    .demo-pill.migrated {
+      background: var(--danger-soft);
+      border-color: rgba(220, 38, 38, 0.3);
+      color: var(--danger);
+    }
+
+    .kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 9px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 2.5px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* ======================== অক্ষরভেদ ও বানান গাইড কার্ড ======================== */
+    .spelling-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .spelling-card-head svg {
+      color: var(--accent);
+    }
+
+    .spelling-examples-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .spell-example-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .spell-example-card.accent { border-left-color: var(--accent); }
+    .spell-example-card.blue { border-left-color: var(--male); }
+    .spell-example-card.pink { border-left-color: var(--female); }
+
+    .spell-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border-strong);
+    }
+
+    .spell-main-word {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spell-num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .spell-cat-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: var(--radius-full);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .letter-breakdown-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .letter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .char-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.84rem;
+    }
+
+    .char-plus {
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .char-arrow {
+      color: var(--primary);
+      font-weight: 800;
+      margin: 0 2px;
+    }
+
+    .result-word {
+      font-weight: 700;
+      color: var(--male);
+      padding: 1px 8px;
+      border-radius: 6px;
+      background: var(--male-soft);
+    }
+
+    .result-word.bad {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .spell-tip-line {
+      margin-top: 9px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .variant-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .variant-chip {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 0.84rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .variant-chip.bad {
+      background: var(--danger-soft);
+      border-color: rgba(220, 38, 38, 0.28);
+      color: var(--danger);
+    }
+
+    .variant-chip.good {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .golden-rules {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .rule-item {
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .rule-item strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 3px;
+      font-size: 0.92rem;
+    }
+
+    /* ডেমো পপ-আপ ভোটার কার্ড */
+    .preview-split {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .demo-popup-card {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      margin: 0 auto;
+      padding: 26px 20px 22px;
+      border-radius: 22px;
+      background: var(--popup-bg);
+      border: 2px dotted #000099;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    [data-theme="dark"] .demo-popup-card {
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .demo-popup-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('frame.png') center / 100% 100% no-repeat;
+      mix-blend-mode: screen;
+      filter: drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.65));
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .demo-sl-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--popup-sl-bg);
+      border: 2px solid var(--popup-sl-border);
+      box-shadow: 0 0 18px var(--popup-sl-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .demo-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .demo-name {
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .demo-parents {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .demo-parent-val {
+      display: inline-block;
+      width: 100%;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--popup-link);
+      padding-bottom: 5px;
+      border-bottom: 1.5px solid var(--popup-line);
+    }
+
+    .demo-nid-box {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--popup-nid-bg);
+      border: 1.5px solid var(--popup-nid-border);
+      box-shadow: var(--popup-nid-shadow);
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .demo-nid-prefix {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .demo-nid-last {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--popup-nid-accent);
+    }
+
+    /* টেবিল */
+    .guide-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin: 12px 0;
+    }
+
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .guide-table th {
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      padding: 11px 14px;
+      text-align: left;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border-bottom: 1.5px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .guide-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    .guide-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .guide-table td strong {
+      color: var(--text);
+    }
+
+    .dot-demo {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: var(--radius-full);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* ======================== অ্যাকর্ডিয়ন FAQ ======================== */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-item.open {
+      border-color: var(--primary-border);
+      background: var(--surface);
+    }
+
+    .faq-q {
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .faq-q svg {
+      transition: transform 0.25s ease;
+      color: var(--text-muted);
+    }
+
+    .faq-item.open .faq-q svg {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+
+    .faq-a {
+      display: none;
+      padding: 12px 16px 15px;
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* ব্যাক টু টপ বাটন */
+    #top-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 900;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--primary-border);
+      background: var(--primary);
+      color: #fff;
+      box-shadow: var(--shadow-md);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    #top-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .support-box {
+      text-align: center;
+      padding: 30px 24px;
+    }
+
+    .support-box h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .support-box p {
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      max-width: 580px;
+      margin: 0 auto 14px;
+    }
+
+    /* ======================== ফুটার (অক্ষুণ্ণ) ======================== */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 22px 16px;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .dev-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .dev-name {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .copyright {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Toast ও Logout Modal (অক্ষুণ্ণ) */
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translate(-50%, 90px);
+      z-index: 3000;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 11px 20px;
+      border-radius: var(--radius-full);
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    #toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    [data-theme="dark"] #toast {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 2500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.active { display: flex; }
+
+    .confirm-modal {
+      width: 100%;
+      max-width: 340px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .confirm-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .confirm-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .confirm-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-danger {
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--danger);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-cancel {
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ======================== রেসপন্সিভ ======================== */
+    @media (max-width: 767px) {
+      .brand-title { font-size: 1.05rem; }
+      .site-logo { width: 34px; height: 34px; }
+      .preview-split { grid-template-columns: 1fr; }
+      .guide-section { padding: 18px 16px; }
+      .hero-box { padding: 30px 18px; }
+      .hero-title { font-size: 1.45rem; }
+    }
+
+    @media (max-width: 480px) {
+      .header-inner { padding: 0 12px; gap: 8px; }
+      .nav-actions { gap: 6px; }
+      .icon-btn { width: 36px; height: 36px; border-radius: 10px; }
+      .toc-grid { grid-template-columns: 1fr 1fr; }
+      .framed-box { padding: 22px 15px; }
+      .spell-example-card { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== স্লিম স্টিকি হেডার (নারী/পুরুষ অংশ বাদ দেওয়া হয়েছে) ==================== -->
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" title="মূল পেজে ফিরে যান">
+        <img src="Logo.png" alt="Logo" class="site-logo" onerror="this.style.display='none'">
+        <div class="brand-text">
+          <span class="brand-title" id="VillageName">ধানখোলা ইউনিয়ন ২০২৭</span>
+          <span class="brand-sub-row">
+            <span class="status-dot" id="net-dot" title="অনলাইন"></span>
+            <span class="brand-sub" id="brand-sub-text">ব্যবহারকারী নির্দেশিকা</span>
+          </span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" onclick="toggleTheme()" aria-label="থিম পরিবর্তন" title="লাইট/ডার্ক মোড">
+          <span class="theme-icon-slot"></span>
+        </button>
+
+        <button type="button" class="icon-btn" onclick="toggleMenu()" aria-label="মেনু খুলুন" title="মেনু">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== সাইড ড্রয়ার মেনু (অক্ষুণ্ণ) ==================== -->
+  <div class="nav-overlay" id="navOverlay" onclick="toggleMenu()"></div>
+  <nav class="side-menu" id="sideMenu" aria-label="সাইড মেনু">
+    <div class="menu-header">
+      <div>
+        <div class="menu-brand">ভোটার তালিকা সেবা</div>
+        <div class="menu-sub">ধানখোলা ইউনিয়ন</div>
+      </div>
+      <button type="button" class="icon-btn" onclick="toggleMenu()" aria-label="বন্ধ করুন">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <a href="index.html" class="nav-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      হোম পেজ
+    </a>
+    <a href="UG.html" class="nav-item active" onclick="toggleMenu(); return false;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      ইউজার গাইড
+    </a>
+    <a href="About.html" class="nav-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      আমাদের সম্পর্কে
+    </a>
+    <button type="button" class="nav-item" onclick="toggleTheme()">
+      <span class="theme-icon-slot"></span>
+      থিম পরিবর্তন করুন
+    </button>
+
+    <div class="font-control-row">
+      <span style="font-size:0.88rem;font-weight:600;color:var(--text-secondary);">লেখার আকার</span>
+      <div class="font-control-btns">
+        <button type="button" class="font-btn" onclick="changeFontSize(-0.08)" title="লেখা ছোট করুন">A-</button>
+        <button type="button" class="font-btn" onclick="changeFontSize(0)" title="স্বাভাবিক আকার">A</button>
+        <button type="button" class="font-btn" onclick="changeFontSize(0.08)" title="লেখা বড় করুন">A+</button>
+      </div>
+    </div>
+
+    <button type="button" class="nav-item danger" onclick="openLogoutModal()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      লগআউট
+    </button>
+  </nav>
+
+  <!-- ==================== মূল অংশ ==================== -->
+  <main class="container">
+
+    <!-- হিরো ব্যানার (frame.png বর্ডারসহ) -->
+    <section class="framed-box hero-box">
+      <div class="hero-badge">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        পূর্ণাঙ্গ ব্যবহারকারী নির্দেশিকা
+      </div>
+      <h1 class="hero-title">ডিজিটাল ভোটার তালিকা সেবা — ইউজার গাইড</h1>
+      <p class="hero-desc">
+        ধানখোলা ইউনিয়নের প্রতিটি গ্রামের পুরুষ ও নারী ভোটারদের তথ্য দ্রুত খুঁজে বের করা, ভিন্ন বানানে থাকা নাম শনাক্ত করা, একই পরিবারের সদস্যদের দেখা এবং অফলাইনে ব্যবহারের খুঁটিনাটি নিয়মাবলি এখানে সহজ ভাষায় তুলে ধরা হলো।
+      </p>
+      <div class="hero-actions">
+        <a href="index.html" class="hero-btn hero-btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          হোম পেজে (ভোটার তালিকায়) যান
+        </a>
+        <a href="#spelling-guide" class="hero-btn hero-btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          বানানভেদ ও কার-চিহ্ন গাইড
+        </a>
+      </div>
+    </section>
+
+    <!-- দ্রুত সূচিপত্র -->
+    <section class="toc-card" aria-label="সূচিপত্র">
+      <div class="toc-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        সূচিপত্র — যেকোনো বিষয়ে সরাসরি যান
+      </div>
+      <div class="toc-grid">
+        <a href="#login" class="toc-link"><span class="toc-num">১</span>লগইন ও প্রবেশ</a>
+        <a href="#header" class="toc-link"><span class="toc-num">২</span>হেডার ও তালিকা পরিবর্তন</a>
+        <a href="#sidebar" class="toc-link"><span class="toc-num">৩</span>মেনু, থিম ও ফন্ট সাইজ</a>
+        <a href="#stats" class="toc-link"><span class="toc-num">৪</span>পরিসংখ্যান ড্যাশবোর্ড</a>
+        <a href="#search" class="toc-link"><span class="toc-num">৫</span>সার্চ ও ৫টি ফিল্টার</a>
+        <a href="#spelling-guide" class="toc-link"><span class="toc-num">৬</span>বানানভেদ ও যুক্তবর্ণ গাইড</a>
+        <a href="#chips" class="toc-link"><span class="toc-num">৭</span>পাড়া চিপস ও মাইগ্রেটেড</a>
+        <a href="#list" class="toc-link"><span class="toc-num">৮</span>তালিকা ভিউ ও আরও দেখুন</a>
+        <a href="#popup" class="toc-link"><span class="toc-num">৯</span>ভোটার ডিটেইলস কার্ড</a>
+        <a href="#family" class="toc-link"><span class="toc-num">১০</span>একই পরিবারের সদস্য ভিউ</a>
+        <a href="#upload" class="toc-link"><span class="toc-num">১১</span>ম্যানুয়াল ফাইল আপলোড</a>
+        <a href="#offline" class="toc-link"><span class="toc-num">১২</span>অফলাইন মোড ও শর্টকাট</a>
+        <a href="#faq" class="toc-link"><span class="toc-num">১৩</span>সমস্যা ও সমাধান (FAQ)</a>
+      </div>
+    </section>
+
+    <!-- ১. লগইন ও প্রবেশ -->
+    <section class="guide-section" id="login">
+      <div class="section-head">
+        <div class="section-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div>
+          <div class="section-step">ধাপ ০১</div>
+          <h2 class="section-title">লগইন ও সিস্টেমে প্রবেশ করা</h2>
+        </div>
+      </div>
+
+      <p class="section-lead">
+        নিরাপত্তা ও সঠিক গ্রামের তথ্য দেখানোর জন্য সিস্টেমটিতে প্রবেশের সময় গ্রাম ও অনুমোদিত পাসওয়ার্ড দিয়ে লগইন করতে হয়।
+      </p>
+
+      <ul class="step-list">
+        <li class="step-item">
+          <span class="step-badge">১</span>
+          <div class="step-content">
+            <strong>গ্রাম নির্বাচন করুন</strong>
+            <p>ড্রপডাউন তালিকা থেকে আপনার নির্দিষ্ট গ্রামটি (যেমন: <em>৩৮. গাড়াডোব</em> থেকে <em>৫৮. শানঘাট</em> পর্যন্ত) বেছে নিন।</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-badge">২</span>
+          <div class="step-content">
+            <strong>পাসওয়ার্ড লিখুন ও যাচাই করুন</strong>
+            <p>আপনার গ্রামের জন্য নির্ধারিত পাসওয়ার্ডটি লিখুন। পাসওয়ার্ড ঠিকমতো লেখা হয়েছে কি না দেখতে ডানপাশের <strong>চোখ (Eye) আইকনে</strong> ক্লিক করে অক্ষরগুলো দেখতে বা লুকাতে পারবেন।</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-badge">৩</span>
+          <div class="step-content">
+            <strong>লগইন সম্পন্ন করুন</strong>
+            <p><strong>‘লগইন করুন’</strong> বাটনে ক্লিক করুন অথবা কীবোর্ডের <span class="kbd">Enter</span> কী চাপুন। সফল হলে একটি স্বাগতম বার্তা দেখাবে এবং প্রাথমিকভাবে আপনার গ্রামের <strong>নারী ভোটার তালিকা</strong> স্বয়ংক্রিয়ভাবে লোড হবে।</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="tip-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <div><strong>একবার লগইনেই সুবিধা:</strong> একই ডিভাইসে একবার সফলভাবে লগইন করলে পরবর্তী বার পেজটি খুললে আর নতুন করে পাসওয়ার্ড দিতে হয় না—সরাসরি আপনার গ্রামের তালিকা খুলে যাবে (যদি না আপনি নিজে লগআউট করেন অথবা পাসওয়ার্ড পরিবর্তন করা হয়)।</div>
+      </div>
+    </section>
+
+    <!-- ২. হেডার ও তালিকা পরিবর্তন -->
+    <section class="guide-section" id="header">
+      <div class="section-head">
+        <div class="section-icon blue">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg>
+        </div>
+        <div>
+          <div class="section-step">ধাপ ০২</div>
+          <h2 class="section-title">হেডার পরিচিতি ও পুরুষ/নারী তালিকা পরিবর্তন</h2>
+        </div>
+      </div>
+
+      <p class="section-lead">
+        স্ক্রিনের উপরের বারটি (হেডার) স্ক্রল করলেও স্থির থাকে। <strong>পুরুষ/নারী তালিকা পরিবর্তনের বাটনটি কেবল মূল হোম পেজে</strong> প্রবেশ করলে হেডারে প্রদর্শিত হয়।
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h4>লোগো ও গ্রামের নাম</h4>
+          <p>বাম পাশে ইউনিয়নের লোগো ও নির্বাচিত গ্রামের নাম দেখায়। নিচে বর্তমানে <strong>পুরুষ</strong> নাকি <strong>নারী</strong> তালিকা খোলা আছে তা লেখা থাকে।</p>
+        </div>
+        <div class="feature-card">
+          <h4>ইন্টারনেট স্ট্যাটাস ডট</h4>
+          <p>উপশিরোনামের পাশের ছোট গোলাকার বিন্দুটি ইন্টারনেট সংযোগের অবস্থা জানায়—সবুজ মানে অনলাইন, হলুদ মানে অফলাইন।</p>
+        </div>
+        <div class="feature-card">
+          <h4>পুরুষ / নারী টগল সুইচ (হোম পেজে)</h4>
+          <p>হোম পেজের হেডার থেকে এক ক্লিকেই পুরুষ ও নারী ভোটার তালিকার মধ্যে পরিবর্তন করা যায়। মোবাইল ছোট স্ক্রিনে শুধু আইকন দেখায়।</p>
+        </div>
+        <div class="feature-card">
+          <h4>থিম ও মেনু বাটন</h4>
+          <p>চাঁদ/সূর্য আইকনে লাইট-ডার্ক মোড বদলায় এবং তিনটি দাগের (☰) বাটনে চাপলে সাইডবার মেনু খোলে।</p>
+        </div>
+      </div>
+
+      <div class="demo-row">
+        <span class="dot-demo"><span class="status-dot"></span> সবুজ ডট = অনলাইন</span>
+        <span class="dot-demo"><span class="status-dot offline"></span> হলুদ ডট = অফলাইন মোড</span>
+        <span class="demo-pill male">♂ পুরুষ তালিকা</span>
+        <span class="demo-pill female">♀ নারী তালিকা</span>
+      </div>
+
+      <div class="tip-box warning">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <div><strong>জেনে রাখুন:</strong> পুরুষ থেকে নারী বা নারী থেকে পুরুষ তালিকায় পরিবর্তন করলে পূর্বের সার্চ লেখা, নির্বাচিত পাড়া ফিল্টার ও খোলা থাকা ফ্যামিলি প্যানেল স্বয়ংক্রিয়ভাবে রিসেট হয়ে যায়। অনলাইনে থাকাকালীন নিরাপত্তার স্বার্থে আপনার প্রবেশাধিকার পুনরায় যাচাই করা হয়।</div>
+      </div>
+    </section>
+
+    <!-- ৩. সাইডবার মেনু, থিম ও ফন্ট সাইজ -->
+    <section class="guide-section" id="sidebar">
+      <div class="section-head">
+        <div class="section-icon pink">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </div>
+        <div>
+          <div class="section-step">ধাপ ০৩</div>
+          <h2 class="section-title">সাইডবার মেনু, ডার্ক মোড ও লেখার আকার</h2>
+        </div>
+      </div>
+
+      <p class="section-lead">
+        হেডারের ডান পাশের মেনু (☰) আইকনে ক্লিক করলে ডান দিক থেকে একটি সাইডবার খুলবে। এতে আপনার প্রয়োজনীয় সব সেটিংস ও নেভিগেশন লিংক রয়েছে।
+      </p>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>অপশন</th>
+              <th>কাজ ও সুবিধা</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>হোম পেজ</strong></td>
+              <td>মূল ভোটার তালিকা পেজে ফিরে যেতে বা পেজটি পুনরায় লোড করতে ব্যবহার করুন।</td>
+            </tr>
+            <tr>
+              <td><strong>ইউজার গাইড</strong></td>
+              <td>সিস্টেমের বিস্তারিত ব্যবহারবিধি (বর্তমানে যে পেজে আপনি আছেন)।</td>
+            </tr>
+            <tr>
+              <td><strong>আমাদের সম্পর্কে</strong></td>
+              <td>প্রকল্প ও পরিচালনা সংক্রান্ত পরিচিতিমূলক তথ্য জানতে ক্লিক করুন।</td>
+            </tr>
+            <tr>
+              <td><strong>থিম পরিবর্তন করুন</strong></td>
+              <td>দিনের আলোয় <strong>লাইট মোড</strong> এবং রাতে চোখের আরামের জন্য <strong>ডার্ক মোড</strong> চালু করুন। আপনার পছন্দ ডিভাইসে সংরক্ষিত থাকে।</td>
+            </tr>
+            <tr>
+              <td><strong>লেখার আকার (A- / A / A+)</strong></td>
+              <td><strong>A-</strong> দিয়ে লেখা ছোট, <strong>A+</strong> দিয়ে বড় এবং <strong>A</strong> দিয়ে স্বাভাবিক (ডিফল্ট) আকারে ফিরিয়ে আনুন। বয়স্ক বা বড় স্ক্রিন ব্যবহারকারীদের জন্য অত্যন্ত সহায়ক।</td>
+            </tr>
+            <tr>
+              <td><strong>লগআউট</strong></td>
+              <td>অন্যের মোবাইল/কম্পিউটারে কাজ শেষে নিরাপদে বের হতে ব্যবহার করুন। চাপলে নিশ্চিতকরণ পপ-আপ আসবে—ভুল করে ক্লিক করলেও <em>‘বাতিল’</em> করা যাবে।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ৪. পরিসংখ্যান ড্যাশবোর্ড -->
+    <section class="guide-section" id="stats">
+      <div class="section-head">
+        <div class="section-icon amber">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <div>
+          <div class="section-step">ধাপ ০৪</div>
+          <h2 class="section-title">পরিসংখ্যান স্ট্রিপ (এক নজরে সংখ্যা)</h2>
+        </div>
+      </div>
+
+      <p class="section-lead">
+        তালিকা লোড হওয়ার সাথে সাথে সার্চ বক্সের উপরে তিনটি কার্ডে নির্বাচিত গ্রামের মোট ভোটারের সারাংশ দেখা যায়:
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-card" style="border-left: 4px solid var(--primary);">
+          <h4>মোট এন্ট্রি</h4>
+          <p>তালিকায় থাকা সক্রিয় ও মাইগ্রেটেড—সব মিলিয়ে সর্বমোট কতজনের তথ্য রয়েছে তা দেখায়।</p>
+        </div>
+        <div class="feature-card" style="border-left: 4px solid var(--male);">
+          <h4>সক্রিয় ভোটার</h4>
+          <p>মাইগ্রেটেড (স্থানান্তরিত) ভোটার বাদ দিয়ে বর্তমানে এই গ্রামের কতজন বৈধ ও সক্রিয় ভোটার আছেন।</p>
+        </div>
+        <div class="feature-card" style="border-left: 4px solid var(--accent);">
+          <h4>মাইগ্রেটেড</h4>
+          <p>যাঁদের নামের পাশে ‘মাইগ্রেট’ চিহ্নিত আছে অর্থাৎ অন্যত্র স্থানান্তরিত হয়েছেন, তাঁদের মোট সংখ্যা।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ৫. সার্চ ও ৫ ধরনের ফিল্টার -->
+    <section class="guide-section" id="search">
+      <div class="section-head">
+        <div class="section-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div>
+          <div class="section-step">ধাপ ০৫</div>
+          <h2 class="section-title">স্মার্ট সার্চ, ৫টি ফিল্টার ও অটো-সাজেশন</h2>
+        </div>
+      </div>
+
+      <p class="section-lead">
+        খোঁজার সুবিধার্থে সার্চ বক্সের উপরে ৫টি ফিল্টার বাটন (পিল) রয়েছে। যেকোনো একটি নির্বাচন করে সার্চ বক্সে টাইপ শুরু করলেই তাৎক্ষণিক ফলাফল চলে আসবে।
+      </p>
+
+      <div class="demo-row">
+        <span class="demo-pill active">নাম</span>
+        <span class="demo-pill">ক্রমিক</span>
+        <span class="demo-pill">পিতা/স্বামী</span>
+        <span class="demo-pill">ভোটার নং</span>
+        <span class="demo-pill">পাড়া/ঠিকানা</span>
+      </div>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>ফিল্টার</th>
+              <th>কীভাবে লিখবেন ও বিশেষ সুবিধা</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>নাম</strong></td>
+              <td>ভোটারের পুরো বা আংশিক নাম লিখুন। ‘মোঃ’, ‘মো.’, ‘মোহাঃ’, ‘মোছাঃ’, ‘মোহাম্মদ’, ‘মুহাম্মদ’ বা ‘মৃত.’ বাদ দিয়ে লিখলেও স্মার্ট সার্চ সঠিক নামটি খুঁজে আনবে।</td>
+            </tr>
+            <tr>
+              <td><strong>ক্রমিক</strong></td>
+              <td>বাংলা বা ইংরেজি—যেকোনো অঙ্কে ক্রমিক লিখুন (যেমন: <code>42</code> অথবা <code>০৪২</code>)।</td>
+            </tr>
+            <tr>
+              <td><strong>পিতা/স্বামী</strong></td>
+              <td>পিতা বা স্বামীর নাম লিখে খুঁজুন। এতেও ‘মোঃ’, ‘মৃত.’ ইত্যাদি উপসর্গ না লিখলেও মিলিয়ে দেখায়।</td>
+            </tr>
+            <tr>
+              <td><strong>ভোটার নং</strong></td>
+              <td>সম্পূর্ণ ভোটার নম্বর অথবা শেষের কয়েকটি অঙ্ক বাংলা/ইংরেজি—যেভাবে ইচ্ছা লিখে খুঁজতে পারেন।</td>
+            </tr>
+            <tr>
+              <td><strong>পাড়া/ঠিকানা</strong></td>
+              <td>পাড়া, গ্রাম বা ঠিকানার অংশবিশেষ লিখলে সংশ্লিষ্ট এলাকার ভোটারদের তালিকা দেখাবে।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h4>অটো-সাজেশন ড্রপডাউন</h4>
+          <p>সার্চ বক্সে লিখলেই নিচে সর্বোচ্চ <strong>৮টি</strong> দ্রুত মিল পাওয়া ফলাফল দেখায়—প্রতিটিতে ক্রমিক নং, নাম ও পিতা/স্বামীর নাম (বা স্থানান্তরিত চিহ্ন) থাকে। ক্লিক করলেই ভোটার কার্ড খুলে যায়।</p>
+        </div>
+        <div class="feature-card">
+          <h4>ফলাফল কাউন্টার</h4>
+          <p>সার্চ বক্সের ডানপাশের সবুজ ব্যাজে তাৎক্ষণিক মিল পাওয়া ভোটার সংখ্যা দেখায় (যেমন: <strong>১৫/৬৪০ জন</strong>)।</p>
+        </div>
+        <div class="feature-card">
+          <h4>ক্লিয়ার বাটন (×)</h4>
+          <p>কোনো লেখা থাকলে সার্চ বক্সের ভেতরে ডানপাশে <strong>×</strong> বাটন দেখা যাবে। এতে ক্লিক করলে লেখা, পাড়া ফিল্টার ও সাজেশন একসাথে মুছে পুরো তালিকা ফিরে আসবে।</p>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <div><strong>বাংলা বানান সুবিধা:</strong> ইউনিকোড বানানের সূক্ষ্ম পার্থক্য (যেমন য়/য়, ড়/ড়, ঢ়/ঢ়) সিস্টেম নিজেই স্বাভাবিক করে নেয়—তাই কীবোর্ড ভেদে ফলাফল খুঁজতে কোনো সমস্যা হয় না।</div>
+      </div>
+    </section>
+
+    <!-- ৬. বানানভেদ, যুক্তবর্ণ ও কার-চিহ্ন উল্টাপাল্টা হলে খোঁজার বিশেষ গাইড -->
+    <section class="guide-section" id="spelling-guide">
+      <div class="section-head">
+        <div class="section-icon amber">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+        </div>
+        <div>
+          <div class="section-step">ধাপ ০৬ • বিশেষ নির্দেশিকা</div>
+          <h2 class="section-title">নামের বানানভেদ, যুক্তবর্ণ ও কার-চিহ্ন গাইড</h2>
+        </div>
+      </div>
+
+      <p class="section-lead">
+        সরকারি ভোটার তালিকায় একই নাম বিভিন্ন ব্যক্তির ক্ষেত্রে ভিন্ন ভিন্ন বানানে লেখা থাকতে পারে। আবার তালিকা রূপান্তরের সময় অনেক নামে <strong>অক্ষর বদল, যুক্তবর্ণ ভেঙে যাওয়া, আ-কার (া), ই-কার (ি), ঈ-কার (ী), উ-কার (ু), ঊ-কার (ূ) বা রেফ (র্) উল্টাপাল্টা</strong> হয়ে থাকতে পারে। নিচে <strong>৭ ধরনের</strong> সাধারণ নামের অক্ষর ভেঙে উদাহরণ দেওয়া হলো:
+      </p>
+
+      <div class="framed-box" style="padding: 24px 20px; margin-bottom: 12px;">
+        <div class="spelling-card-head">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>অক্ষরভেদে যেভাবে নাম তালিকায় থাকতে পারে (উদাহরণসহ)</span>
+        </div>
+
+        <div class="spelling-examples-grid">
+
+          <!-- উদাহরণ ১: ঝর্না -->
+          <div class="spell-example-card pink">
+            <div class="spell-title-row">
+              <span class="spell-main-word"><span class="spell-num-badge">১</span> ঝর্না</span>
+              <span class="spell-cat-tag">ঝ/ছ • মূর্ধন্য-ণ/দন্ত-ন • য় ও রেফ ভেদ</span>
+            </div>
+            <ul class="letter-breakdown-list">
+              <li class="letter-row">
+                <span class="char-box">ঝ</span><span class="char-plus">+</span>
+                <span class="char-box">র</span><span class="char-plus">+</span>
+                <span class="char-box">মূর্ধন্য-ণ (ণ)</span><span class="char-plus">+</span>
+                <span class="char-box">য়</span><span class="char-plus">+</span>
+                <span class="char-box">আ-কার (া)</span>
+                <span class="char-arrow">→</span>
+                <span class="result-word">ঝরণয়া / ঝরণ্যা</span>
+                <span style="font-size:0.8rem;color:var(--text-muted);">(বা ঝরণা)</span>
+              </li>
+              <li class="letter-row">
+                <span class="char-box">ছ</span><span class="char-plus">+</span>
+                <span class="char-box">র</span><span class="char-plus">+</span>
+                <span class="char-box">দন্ত-ন (ন)</span><span class="char-plus">+</span>
+                <span class="char-box">য়</span><span class="char-plus">+</span>
+                <span class="char-box">আ-কার (া)</span>
+                <span class="char-arrow">→</span>
+                <span class="result-word bad">ছরনয়া / ছরন্যা</span>
+                <span style="font-size:0.8rem;color:var(--text-muted);">(বা ছরনা)</span>
+              </li>
+              <li class="letter-row">
+                <span class="char-box">ঝ</span><span class="char-plus">+</span>
+                <span class="char-box">মূর্ধন্য-ণ (ণ)</span><span class="char-plus">+</span>
+                <span class="char-box">য়</span><span class="char-plus">+</span>
+                <span class="char-box">রেফ (র্)</span><span class="char-plus">+</span>
+                <span class="char-box">আ-কার (া)</span>
+                <span class="char-arrow">→</span>
+                <span class="result-word">ঝর্ণ্যা / ঝর্ণা</span>
+              </li>
+            </ul>
+            <div class="spell-tip-line">
+              <strong>খোঁজার কৌশল:</strong>
+              <span class="variant-chip good">ঝর</span>
+              <span class="variant-chip good">ঝর্ণ</span>
+              <span class="variant-chip good">ঝরণ</span>
+              <span>না পেলে</span>
+              <span class="variant-chip good">ছর</span>
+              <span>অথবা পিতা/স্বামীর নাম দিয়ে খুঁজুন।</span>
+            </div>
+          </div>
+
+          <!-- উদাহরণ ২: উদ্দিন -->
+          <div class="spell-example-card blue">
+            <div class="spell-title-row">
+              <span class="spell-main-word"><span class="spell-num-badge">২</span> উদ্দিন</span>
+              <span class="spell-cat-tag">দ-য়ে দ-য়ে যুক্তবর্ণ • ঈ-কার / ই-কার ভেদ</span>
+            </div>
+            <ul class="letter-breakdown-list">
+              <li class="letter-row">
+                <span class="char-box">হ্রস্ব-উ (উ)</span><span class="char-plus">+</span>
+                <span class="char-box">দ-য়ে দ-য়ে (দ্দ)</span><span class="char-plus">+</span>
+                <span class="char-box">দীর্ঘ-ঈ কার (ী)</span><span class="char-plus">+</span>
+                <span class="char-box">দন্ত-ন (ন)</span>
+                <span class="char-arrow">→</span>
+                <span class="result-word">উদ্দীন</span>
+              </li>
+              <li class="letter-row">
+                <span class="char-box">হ্রস্ব-উ (উ)</span><span class="char-plus">+</span>
+                <span class="char-box">দ-য়ে দ-য়ে (দ্দ)</span><span class="char-plus">+</span>
+                <span class="char-box">হ্রস্ব-ই কার (ি)</span><span class="char-plus">+</span>
+                <span class="char-box">দন্ত-ন (ন)</span>
+                <span class="char-arrow">→</span>
+                <span class="result-word">উদ্দিন</span>
+              </li>
+              <li class="letter-row">
+                <span class="char-box">হ্রস্ব-উ (উ)</span><span class="char-plus">+</span>
+                <span class="char-box">দ</span><span class="char-plus">+</span>
+                <span class="char-box">দ</span><span class="char-plus">+</span>
+                <span class="char-box">ি / ী</span><span class="char-plus">+</span>
+                <span class="char-box">দন্ত-ন (ন)</span>
+                <span class="char-arrow">→</span>
+                <span class="result-word bad">উদদিন / উদ্‌দীন</span>
+                <span style="font-size:0.8rem;color:var(--text-muted);">(যুক্তবর্ণ ভাঙা)</span>
+              </li>
+            </ul>
+            <div class="spell-tip-line">
+              <strong>খোঁজার কৌশল:</strong>
+              <span class="variant-chip good">উদ্দি</span>
+              <span class="variant-chip good">উদ্দী</span>
+              <span>অথবা নামের প্রথম অংশ (যেমন: <em>রফিক</em>, <em>জামাল</em>, <em>নাসির</em>) দিয়ে খুঁজুন।</span>
+            </div>
+          </div>
+
+          <!-- উদাহরণ ৩: শামসুন্নাহার -->
+          <div class="spell-example-card">
+            <div class="spell-title-row">
+              <span class="spell-main-word"><span class="spell-num-badge">৩</span> শামসুন্নাহার</span>
+              <span class="spell-cat-tag">শ / স / ছ • যুক্তবর্ণ ‘ন্ন’ ও স্পেস ভেদ</span>
+            </div>
+            <ul class="letter-breakdown-list">
+              <li class="letter-row">
+                <span class="char-box">শ</span><span class="char-plus">+</span>
+                <span class="char-box">া</span><span class="char-plus">+</span>
+                <span class="char-box">ম</span><span class="char-plus">+</span>
+                <span class="char-box">স</span><span class="char-plus">+</span>
+                <span class="char-box">ু</span><span class="char-plus">+</span>
+                <span class="char-box">ন-য়ে ন-য়ে (ন্ন)</span><span class="char-plus">+</span>
+                <span class="char-box">াহার</span>
+                <span class="char-arrow">→</span>
+                <span class="result-word">শামসুন্নাহার</span>
+              </li>
+              <li class="letter-row">
+                <span class="char-box">স</span><span class="char-plus">+</span>
+                <span class="char-box">া</span><span class="char-plus">+</span>
+                <span class="char-box">ম</span><span class="char-plus">+</span>
+                <span class="char-box">ছ</span><span class="char-plus">+</span>
+                <span class="char-box">ু</span><span class="char-plus">+</span>
+                <span class="char-box">ন (স্পেস) নাহার</span>
+                <span class="char-arrow">→</span>
+                <span class="result-word">সামছুন নাহার</span>
+                <span style="font-size:0.8rem;color:var(--text-muted);">(বা শামছুন নাহার / শামসুন নাহার)</span>
+              </li>
+            </ul>
+            <div class="spell-tip-line">
+              <strong>খোঁজার কৌশল:</strong> শ/স/ছ বা যুক্তবর্ণ এড়িয়ে সহজ অংশ লিখুন:
+              <span class="variant-chip good">নাহার</span>
+              <span class="variant-chip good">হার</span>
+            </div>
+          </div>
+
+          <!-- উদাহরণ ৪: কাসেম -->
+          <div class="spell-example-card accent">
+            <div class="spell-title-row">
+              <span class="spell-main-word"><span class="spell-num-badge">৪</span> কাসেম</span>
+              <span class="spell-cat-tag">স / শ / ছ • আ-কার ও এ-কার উল্টানো</span>
+            </div>
+            <ul class="letter-breakdown-list">
+              <li class="letter-row">
+                <span class="char-box">ক</span><span class="char-plus">+</span>
+                <span class="char-box">া</span><span class="char-plus">+</span>
+                <span class="char-box">স / শ / ছ</span><span class="char-plus">+</span>
+                <span class="char-box">ে</span><span class="char-plus">+</span>
+                <span class="char-box">ম</span>
+                <span class="char-arrow">→</span>
+                <span class="result-word">কাসেম / কাশেম / কাছেম</span>
+              </li>
+              <li class="letter-row">
+                <span class="char-box">া</span><span class="char-plus">+</span>
+                <span class="char-box">ক</span><span class="char-plus">+</span>
+                <span class="char-box">স</span><span class="char-plus">+</span>
+                <span class="char-box">ম</span><span class="char-plus">+</span>
+                <span class="char-box">ে</span>
+                <span class="char-arrow">→</span>
+                <span class="result-word bad">াকসেম / কাসমে</span>
+                <span style="font-size:0.8rem;color:var(--text-muted);">(কার-চিহ্ন উল্টে যাওয়া)</span>
+              </li>
+            </ul>
+            <div class="spell-tip-line">
+              <strong>খোঁজার কৌশল:</strong>
+              <span class="variant-chip good">সেম</span>
+              <span class="variant-chip good">শেম</span>
+              <span class="variant-chip good">কা</span>
+              <span>লিখে আলাদা আলাদা চেষ্টা করুন।</span>
+            </div>
+          </div>
+
+          <!-- উদাহরণ ৫: কর্মী -->
+          <div class="spell-example-card">
+            <div class="spell-title-row">
+              <span class="spell-main-word"><span class="spell-num-badge">৫</span> কর্মী</span>
+              <span class="spell-cat-tag">রেফ (র্) ও ই-কার / ঈ-কার উল্টাপাল্টা</span>
+            </div>
+            <ul class="letter-breakdown-list">
+              <li class="letter-row">
+                <span class="char-box">ক</span><span class="char-plus">+</span>
+                <span class="char-box">রেফ (র্)</span><span class="char-plus">+</span>
+                <span class="char-box">ম</span><span class="char-plus">+</span>
+                <span class="char-box">ী / ি</span>
+                <span class="char-arrow">→</span>
+                <span class="result-word">কর্মী / কর্মি</span>
+              </li>
+              <li class="letter-row">
+                <span class="char-box">ক</span><span class="char-plus">+</span>
+                <span class="char-box">র</span><span class="char-plus">+</span>
+                <span class="char-box">ম</span><span class="char-plus">+</span>
+                <span class="char-box">ী / ি</span>
+                <span class="char-arrow">→</span>
+                <span class="result-word">করমী / করমি</span>
+                <span style="font-size:0.8rem;color:var(--text-muted);">(রেফ ছাড়া লেখা)</span>
+              </li>
+              <li class="letter-row">
+                <span class="char-box">ক</span><span class="char-plus">+</span>
+                <span class="char-box">ম</span><span class="char-plus">+</span>
+                <span class="char-box">ী</span><span class="char-plus">+</span>
+                <span class="char-box">রেফ (র্)</span>
+                <span class="char-arrow">→</span>
+                <span class="result-word bad">কমীর্ / কমর্ী / কীর্ম</span>
+                <span style="font-size:0.8rem;color:var(--text-muted);">(অক্ষর ও রেফ সরে যাওয়া)</span>
+              </li>
+            </ul>
+            <div class="spell-tip-line">
+              <strong>খোঁজার কৌশল:</strong>
+              <span class="variant-chip good">কর</span>
+              <span class="variant-chip good">মী</span>
+              <span class="variant-chip good">মি</span>
+              <span>অথবা পিতা/স্বামীর নাম দিয়ে খুঁজুন।</span>
+            </div>
+          </div>
+
+          <!-- উদাহরণ ৬: করিম / রহিম / নাসিমা -->
+          <div class="spell-example-card blue">
+            <div class="spell-title-row">
+              <span class="spell-main-word"><span class="spell-num-badge">৬</span> করিম / রহিম / নাসিমা</span>
+              <span class="spell-cat-tag">হ্রস্ব-ই (ি) ↔ দীর্ঘ-ঈ (ী) ও হ্রস্ব-উ (ু) ↔ দীর্ঘ-ঊ (ূ)</span>
+            </div>
+            <ul class="letter-breakdown-list">
+              <li class="letter-row">
+                <span class="char-box">ক</span><span class="char-plus">+</span><span class="char-box">র</span><span class="char-plus">+</span><span class="char-box">ি / ী</span><span class="char-plus">+</span><span class="char-box">ম</span>
+                <span class="char-arrow">→</span>
+                <span class="result-word">করিম / করীম</span>
+                <span style="font-size:0.82rem;color:var(--text-muted);">(একইভাবে রহিম/রহীম, নাসিমা/নাসীমা, আমিনা/আমীনা)</span>
+              </li>
+              <li class="letter-row">
+                <span class="char-box">ন</span><span class="char-plus">+</span><span class="char-box">ু / ূ</span><span class="char-plus">+</span><span class="char-box">র</span><span class="char-plus">+</span><span class="char-box">জাহান</span>
+                <span class="char-arrow">→</span>
+                <span class="result-word">নুরজাহান / নূরজাহান</span>
+                <span style="font-size:0.82rem;color:var(--text-muted);">(একইভাবে রুপালি/রূপালী, মাসুদ/মাছুদ)</span>
+              </li>
+            </ul>
+            <div class="spell-tip-line">
+              <strong>খোঁজার কৌশল:</strong> ই-কার ও ঈ-কার দুভাবেই দেখুন অথবা সহজ অংশ লিখুন:
+              <span class="variant-chip good">কর</span>
+              <span class="variant-chip good">রহ</span>
+              <span class="variant-chip good">জাহান</span>
+            </div>
+          </div>
+
+          <!-- উদাহরণ ৭: আব্দুল্লাহ / আখতার -->
+          <div class="spell-example-card accent">
+            <div class="spell-title-row">
+              <span class="spell-main-word"><span class="spell-num-badge">৭</span> আব্দুল্লাহ / আখতার</span>
+              <span class="spell-cat-tag">যুক্তবর্ণ ভেঙে যাওয়া ও ক/খ-ত ভেদ</span>
+            </div>
+            <ul class="letter-breakdown-list">
+              <li class="letter-row">
+                <span class="char-box">আ</span><span class="char-plus">+</span>
+                <span class="char-box">ব-য়ে দ-য়ে (ব্দ)</span><span class="char-plus">+</span>
+                <span class="char-box">ু</span><span class="char-plus">+</span>
+                <span class="char-box">ল্লাহ</span>
+                <span class="char-arrow">→</span>
+                <span class="result-word">আব্দুল্লাহ</span>
+                <span style="font-size:0.82rem;color:var(--text-muted);">বনাম</span>
+                <span class="result-word bad">আবদুল্লাহ / আবদু্ল্লাহ</span>
+              </li>
+              <li class="letter-row">
+                <span class="char-box">আ</span><span class="char-plus">+</span>
+                <span class="char-box">খ / ক্ত</span><span class="char-plus">+</span>
+                <span class="char-box">ত</span><span class="char-plus">+</span>
+                <span class="char-box">ার</span>
+                <span class="char-arrow">→</span>
+                <span class="result-word">আখতার / আক্তার</span>
+                <span style="font-size:0.82rem;color:var(--text-muted);">বনাম</span>
+                <span class="result-word bad">আখ্তার</span>
+              </li>
+            </ul>
+            <div class="spell-tip-line">
+              <strong>খোঁজার কৌশল:</strong> যুক্তবর্ণের অংশটি বাদ দিয়ে শেষের সহজ অংশ লিখুন:
+              <span class="variant-chip good">ল্লাহ</span>
+              <span class="variant-chip good">তার</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- কার-চিহ্ন উল্টে যাওয়ার দ্রুত নোট + ৩টি সোনালি নিয়ম -->
+        <div class="tip-box warning" style="background:var(--surface);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div>
+            <strong>আ-কার, ই-কার, এ-কার আগে-পরে বসে যাওয়ার আরও উদাহরণ:</strong>
+            অনেক সময় তালিকায় <em>রফিক</em> → <span class="variant-chip bad">িরফক</span>, <em>কবির</em> → <span class="variant-chip bad">কিবর</span>, <em>মেহেদী</em> → <span class="variant-chip bad">েমহেদী</span> বা <em>সালিমা</em> → <span class="variant-chip bad">াসলিমা</span> হয়ে থাকতে পারে।
+          </div>
+        </div>
+
+        <div class="golden-rules">
+          <div class="rule-item">
+            <strong>১. ছোট অংশ লিখে খুঁজুন</strong>
+            পুরো নাম একবারে না লিখে নামের ২–৪ অক্ষরের সহজ ও অপরিবর্তিত অংশ (যেমন: <em>নাহার</em>, <em>সেম</em>, <em>জাহান</em>) লিখুন।
+          </div>
+          <div class="rule-item">
+            <strong>২. বিকল্প বর্ণ ও কার দিয়ে দেখুন</strong>
+            <strong>শ/স/ছ</strong>, <strong>ণ/ন</strong>, <strong>ি/ী</strong>, <strong>ু/ূ</strong> ও <strong>রেফ</strong> বদলে দু-একবার চেষ্টা করুন।
+          </div>
+          <div class="rule-item">
+            <strong>৩. অন্য ফিল্টারে সরাসরি যান</strong>
+            বানান খুব বেশি উল্টাপাল্টা মনে হলে <strong>পিতা/স্বামী</strong>, <strong>পাড়া/ঠিকানা</strong>, <strong>ক্রমিক</strong> বা <strong>ভোটার নং</strong> ফিল্টার ব্যবহার করুন—সবচেয়ে দ্রুত মিলবে!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ৭. পাড়া চিপস ও মাইগ্রেটেড ফিল্টার -->
+    <section class="guide-section" id="chips">
+      <div class="section-head">
+        <div class="section-icon amber">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="section-step">ধাপ ০৭</div>
+          <h2 class="section-title">পাড়া/এলাকা কুইক চিপস ও মাইগ্রেটেড বাদে ফিল্টার</h2>
+        </div>
+      </div>
+
+      <p class="section-lead">
+        সার্চ বক্সের ঠিক নিচে অনুভূমিকভাবে স্ক্রলযোগ্য কতগুলো দ্রুত ফিল্টার বাটন (চিপস) থাকে। সিস্টেম প্রতিটি গ্রামের ঠিকানা বিশ্লেষণ করে সবচেয়ে বেশি ভোটার থাকা শীর্ষ <strong>৬টি পাড়া/এলাকা</strong> স্বয়ংক্রিয়ভাবে এখানে সাজিয়ে দেয়।
+      </p>
+
+      <div class="demo-row">
+        <span class="demo-pill active">সবাই</span>
+        <span class="demo-pill">উত্তর পাড়া</span>
+        <span class="demo-pill">পূর্ব পাড়া</span>
+        <span class="demo-pill">মধ্য পাড়া</span>
+        <span class="demo-pill warn">মাইগ্রেটেড বাদে</span>
+      </div>
+
+      <ul class="step-list">
+        <li class="step-item">
+          <span class="step-badge">১</span>
+          <div class="step-content">
+            <strong>পাড়া অনুযায়ী ছাঁকনি</strong>
+            <p>যেকোনো পাড়ার চিপসে ট্যাপ করলেই শুধু ওই পাড়ার ভোটারদের তালিকা দেখাবে। আবার <strong>‘সবাই’</strong> বাটনে চাপলে পুরো গ্রাম ফিরে আসবে।</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-badge">২</span>
+          <div class="step-content">
+            <strong>মাইগ্রেটেড বাদে টগল</strong>
+            <p><strong>‘মাইগ্রেটেড বাদে’</strong> বাটনে চাপলে এটি হলুদ রঙে সক্রিয় হয় এবং স্থানান্তরিত ভোটারদের আড়াল করে কেবল সক্রিয় ভোটারদের দেখায়।</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ৮. তালিকা ভিউ ও আরও দেখুন -->
+    <section class="guide-section" id="list">
+      <div class="section-head">
+        <div class="section-icon blue">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+        </div>
+        <div>
+          <div class="section-step">ধাপ ০৮</div>
+          <h2 class="section-title">ডেস্কটপ টেবিল, মোবাইল কার্ড ও পেজিনেশন</h2>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h4>কম্পিউটার / বড় স্ক্রিন</h4>
+          <p>কম্পিউটার ও ট্যাবলেটে <strong>টেবিল আকারে</strong> ক্রমিক নং, নাম, পিতা/স্বামী, মাতা, ভোটার নং এবং পরিচ্ছন্ন ঠিকানা পাশাপাশি দেখা যায়।</p>
+        </div>
+        <div class="feature-card">
+          <h4>মোবাইল / ছোট স্ক্রিন</h4>
+          <p>মোবাইলে পড়ার সুবিধার জন্য প্রতিটি ভোটারকে সুন্দর <strong>কার্ড আকারে</strong> দেখায়—বাম পাশে বড় ক্রমিক বক্স এবং ডান পাশে নাম, পিতা/স্বামী, সংক্ষিপ্ত ঠিকানা ও ভোটার নং।</p>
+        </div>
+        <div class="feature-card">
+          <h4>মাইগ্রেটেড ভোটার চিহ্ন</h4>
+          <p>স্থানান্তরিত ভোটারদের সারি বা কার্ড কিছুটা হালকা রঙে দেখায় এবং নামের পাশে লাল <span class="demo-pill migrated" style="height:22px;padding:0 9px;font-size:0.74rem;">মাইগ্রেট</span> ব্যাজ থাকে।</p>
+        </div>
+        <div class="feature-card">
+          <h4>‘আরও দেখুন’ বাটন</h4>
+          <p>অ্যাপটিকে দ্রুতগতির রাখতে প্রথমে একসাথে <strong>৫০ জন</strong> ভোটার দেখানো হয়। নিচে বাকি সংখ্যা উল্লেখসহ <strong>‘আরও দেখুন’</strong> বাটনে চাপলে প্রতিবারে আরও <strong>১০০ জন</strong> করে যুক্ত হবে।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ৯. পপ-আপ ভোটার ডিটেইলস কার্ড -->
+    <section class="guide-section" id="popup">
+      <div class="section-head">
+        <div class="section-icon pink">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-2.5 3-3.5 5-3.5s4 1 5 3.5"/></svg>
+        </div>
+        <div>
+          <div class="section-step">ধাপ ০৯</div>
+          <h2 class="section-title">পপ-আপ ভোটার ডিটেইলস কার্ড (স্লিপ ভিউ)</h2>
+        </div>
+      </div>
+
+      <div class="preview-split">
+        <div>
+          <p class="section-lead">
+            সার্চ সাজেশন, তালিকার যেকোনো সারি অথবা মোবাইল কার্ডে ক্লিক করলে স্ক্রিনের মাঝখানে একটি দৃষ্টিনন্দন ফ্রেমযুক্ত <strong>ভোটার ডিটেইলস কার্ড</strong> খুলে যায়।
+          </p>
+          <ul class="step-list">
+            <li class="step-item">
+              <span class="step-badge">১</span>
+              <div class="step-content">
+                <strong>বৃত্তাকার ক্রমিক নম্বর</strong>
+                <p>উপরে বড় ও স্পষ্ট বৃত্তের ভেতর ভোটারের ক্রমিক নং থাকে—দূর থেকেও দ্রুত পড়া যায়।</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-badge">২</span>
+              <div class="step-content">
+                <strong>ক্লিকযোগ্য পিতা/স্বামী ও মাতার নাম</strong>
+                <p>নীল/হাইলাইটেড রঙে থাকা পিতা/স্বামী অথবা মাতার নামের উপর ক্লিক করলেই ওই অভিভাবকের অধীনে থাকা <strong>একই পরিবারের সব সদস্য</strong> দেখানো হয়।</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-badge">৩</span>
+              <div class="step-content">
+                <strong>হাইলাইটেড ভোটার নম্বর</strong>
+                <p>ভুল এড়াতে ভোটার নম্বরের <strong>শেষ ৩টি অঙ্ক</strong> বড় ও উজ্জ্বল রঙে আলাদা করে দেখানো হয়।</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-badge">৪</span>
+              <div class="step-content">
+                <strong>কার্ড বন্ধ করার নিয়ম</strong>
+                <p>কার্ডের বাইরের ঝাপসা অংশে ট্যাপ করুন অথবা কীবোর্ডের <span class="kbd">Esc</span> কী চাপুন।</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="demo-popup-card" aria-label="উদাহরণ ভোটার কার্ড">
+            <div class="demo-sl-circle">০৪২</div>
+            <div>
+              <div class="demo-label">নাম</div>
+              <div class="demo-name">মোঃ উদাহরণ নাম</div>
+            </div>
+            <div class="demo-parents">
+              <div>
+                <div class="demo-label">পিতা/স্বামী</div>
+                <span class="demo-parent-val">আব্দুল করিম</span>
+              </div>
+              <div>
+                <div class="demo-label">মাতা</div>
+                <span class="demo-parent-val">মরিয়ম বেগম</span>
+              </div>
+            </div>
+            <div class="demo-nid-box">
+              <span class="demo-label">ভোটার নং</span>
+              <span class="demo-nid-prefix">5712345</span>
+              <span class="demo-nid-last">890</span>
+            </div>
+          </div>
+          <p style="text-align:center;font-size:0.78rem;color:var(--text-muted);margin-top:8px;">চিত্র: নমুনা ভোটার ডিটেইলস কার্ড</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ১০. একই পরিবারের সদস্য ভিউ -->
+    <section class="guide-section" id="family">
+      <div class="section-head">
+        <div class="section-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div>
+          <div class="section-step">ধাপ ১০</div>
+          <h2 class="section-title">একই পরিবারের সদস্যদের খুঁজে বের করা (Family View)</h2>
+        </div>
+      </div>
+
+      <p class="section-lead">
+        একটি পরিবারের সবাইকে একসাথে চিহ্নিত করতে এটি অত্যন্ত কার্যকর একটি ফিচার:
+      </p>
+
+      <div class="framed-box" style="margin-bottom:14px;">
+        <ul class="step-list" style="margin:0;">
+          <li class="step-item" style="background:rgba(15,23,42,0.06);">
+            <span class="step-badge">১</span>
+            <div class="step-content">
+              <strong>ভোটার ডিটেইলস কার্ড খুলুন</strong>
+              <p>যেকোনো একজন সদস্যের উপর ক্লিক করে পপ-আপ কার্ডটি ওপেন করুন।</p>
+            </div>
+          </li>
+          <li class="step-item" style="background:rgba(15,23,42,0.06);">
+            <span class="step-badge">২</span>
+            <div class="step-content">
+              <strong>পিতা/স্বামী অথবা মাতার নামে ক্লিক করুন</strong>
+              <p>ক্লিক করলেই পপ-আপ বন্ধ হয়ে উপরে একটি <strong>ফ্যামিলি প্যানেল</strong> চালু হবে এবং একই অভিভাবকের নামের সাথে মিলে যাওয়া সব সক্রিয় সদস্যকে (মাইগ্রেটেড বাদে) পাশাপাশি কার্ড আকারে ও নিচের তালিকায় দেখাবে।</p>
+            </div>
+          </li>
+          <li class="step-item" style="background:rgba(15,23,42,0.06);">
+            <span class="step-badge">৩</span>
+            <div class="step-content">
+              <strong>অন্য সদস্যের স্লিপ দেখুন বা বন্ধ করুন</strong>
+              <p>পাশাপাশি থাকা যেকোনো সদস্যের কার্ডে ক্লিক করলে সাথে সাথে তার ডিটেইলস কার্ড খুলবে। প্যানেলের ডান কোণার <strong>×</strong> বাটনে চাপলে ফ্যামিলি ভিউ বন্ধ হয়ে মূল তালিকা ফিরে আসবে।</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tip-box warning">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div><strong>সতর্কতা:</strong> একই গ্রামে একই নামে একাধিক পিতা বা মাতা থাকতে পারেন—তাই পরিবারের সদস্য নিশ্চিত করতে ক্রমিক নম্বর ও ঠিকানাটিও মিলিয়ে দেখুন।</div>
+      </div>
+    </section>
+
+    <!-- ১১. ম্যানুয়াল ফাইল আপলোড -->
+    <section class="guide-section" id="upload">
+      <div class="section-head">
+        <div class="section-icon amber">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <div>
+          <div class="section-step">ধাপ ১১</div>
+          <h2 class="section-title">ম্যানুয়াল ফাইল আপলোড (ব্যাকআপ সুবিধা)</h2>
+        </div>
+      </div>
+
+      <p class="section-lead">
+        কোনো কারণে (যেমন দুর্বল ইন্টারনেট বা ফাইল পাওয়া না গেলে) ভোটার তালিকা স্বয়ংক্রিয়ভাবে লোড না হলে স্ক্রিনে একটি <strong>‘ভোটার তালিকা ফাইল নির্বাচন করুন’</strong> বক্স প্রদর্শিত হবে।
+      </p>
+
+      <ul class="step-list">
+        <li class="step-item">
+          <span class="step-badge">১</span>
+          <div class="step-content">
+            <strong>এক্সেল ফাইল সিলেক্ট করুন</strong>
+            <p>বক্সটিতে ক্লিক করে আপনার ফোন বা কম্পিউটারে সংরক্ষিত অনুমোদিত <strong>.xlsx</strong> অথবা <strong>.xls</strong> ফাইলটি নির্বাচন করুন।</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-badge">২</span>
+          <div class="step-content">
+            <strong>স্বয়ংক্রিয় কলাম শনাক্তকরণ</strong>
+            <p>সিস্টেম ফাইলটি পড়ে নিজেই কলাম হেডারগুলো (যেমন: <em>ক্রমিক নং, নাম, পিতা/স্বামী, মাতা, ভোটার নং, জন্ম তারিখ, পেশা, ঠিকানা</em>) শনাক্ত করে নেয় এবং সার্চ, পরিসংখ্যান ও ফ্যামিলি ভিউ চালু করে দেয়।</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ১২. অফলাইন মোড ও কীবোর্ড শর্টকাট -->
+    <section class="guide-section" id="offline">
+      <div class="section-head">
+        <div class="section-icon blue">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+        </div>
+        <div>
+          <div class="section-step">ধাপ ১২</div>
+          <h2 class="section-title">অফলাইন ব্যবহার ও কীবোর্ড শর্টকাট</h2>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h4>অফলাইন মোড সূচক</h4>
+          <p>ইন্টারনেট সংযোগ বিচ্ছিন্ন হলে হেডারের ডটটি <strong>হলুদ</strong> হয়ে যাবে এবং স্ক্রিনের নিচে একটি বার্তা দেখাবে। আগে থেকেই খোলা বা ক্যাশ থাকা তথ্য অফলাইনেও দেখতে ও তালিকা পরিবর্তন করতে পারবেন।</p>
+        </div>
+        <div class="feature-card">
+          <h4>পুনরায় সংযুক্ত হলে</h4>
+          <p>ইন্টারনেট ফিরে এলে হেডারের ডটটি নিজে থেকেই পুনরায় <strong>সবুজ</strong> হয়ে যাবে।</p>
+        </div>
+      </div>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>কী / ইশারা</th>
+              <th>কাজ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="kbd">Enter</span></td>
+              <td>লগইন স্ক্রিনে পাসওয়ার্ড লেখার পর সরাসরি প্রবেশ করতে।</td>
+            </tr>
+            <tr>
+              <td><span class="kbd">Esc</span></td>
+              <td>খোলা থাকা সাজেশন বক্স, ভোটার ডিটেইলস কার্ড, সাইডবার মেনু অথবা লগআউট মডাল দ্রুত বন্ধ করতে।</td>
+            </tr>
+            <tr>
+              <td><strong>কার্ডের বাইরে ট্যাপ</strong></td>
+              <td>পপ-আপ ভোটার কার্ড বা সাইডবারের বাইরের অন্ধকার অংশে ট্যাপ করলে বন্ধ হয়ে যায়।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ১৩. সাধারণ সমস্যা ও সমাধান (FAQ) -->
+    <section class="guide-section" id="faq">
+      <div class="section-head">
+        <div class="section-icon red">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div>
+          <div class="section-step">সহায়তা</div>
+          <h2 class="section-title">সাধারণ সমস্যা ও সমাধান (FAQ)</h2>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>১. গ্রাম ও পাসওয়ার্ড দেওয়ার পরও “ভুল গ্রাম বা পাসওয়ার্ড!” দেখাচ্ছে কেন?</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            প্রথমে নিশ্চিত হোন ড্রপডাউন থেকে সঠিক গ্রামটি নির্বাচন করা হয়েছে কি না। এরপর পাসওয়ার্ডের ঘরে চোখ (Eye) আইকনে চাপ দিয়ে দেখুন কোনো অতিরিক্ত স্পেস, বড়/ছোট হাতের অক্ষর বা বাংলা/ইংরেজি কীবোর্ডের ভুল হয়েছে কি না। তবুও কাজ না করলে ইউনিয়ন পরিচালনা কমিটির দায়িত্বশীল ব্যক্তির কাছ থেকে সর্বশেষ পাসওয়ার্ডটি নিশ্চিত করে নিন।
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>২. পুরুষ/নারী তালিকা পরিবর্তন করতে গেলে হঠাৎ পুনরায় লগইন চাইছে কেন?</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            নিরাপত্তার স্বার্থে অনলাইনে তালিকা পরিবর্তনের সময় আপনার প্রবেশাধিকার পুনরায় যাচাই করা হয়। যদি ইতিমধ্যে কর্তৃপক্ষ আপনার গ্রামের পাসওয়ার্ড আপডেট করে থাকেন, তবে নতুন পাসওয়ার্ড দিয়ে আবার লগইন করলেই স্বাভাবিক হয়ে যাবে।
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>৩. নাম লিখে সার্চ করছি কিন্তু ভোটারকে পাচ্ছি না—কী করব?</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            প্রথমে দেখুন হোম পেজের হেডারে সঠিক তালিকা (পুরুষ নাকি নারী) খোলা আছে কি না এবং <strong>‘মাইগ্রেটেড বাদে’</strong> বা কোনো পাড়ার চিপস চালু হয়ে আছে কি না। এরপর ‘মোঃ’ বা ‘মোছাঃ’ বাদ দিয়ে পুরো নামের বদলে ছোট অংশ লিখুন (যেমন: ‘শামসুন্নাহার’ না লিখে <strong>‘নাহার’</strong>, ‘কাসেম’ না লিখে <strong>‘সেম’/‘শেম’</strong>, ‘ঝর্না’ না লিখে <strong>‘ঝর’/‘ছর’</strong>, ‘উদ্দিন’ না লিখে <strong>‘উদ্দি’/‘উদ্দী’</strong>)। যুক্তবর্ণ বা আ-কার, ই-কার, ঈ-কার ও রেফ উল্টাপাল্টা থাকলে <strong>পিতা/স্বামী</strong>, <strong>পাড়া/ঠিকানা</strong> অথবা <strong>ক্রমিক/ভোটার নং</strong> ফিল্টার ব্যবহার করুন।
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>৪. ভোটার তালিকা অটোমেটিক লোড না হলে কী করব?</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            ইন্টারনেট সংযোগ পরীক্ষা করে পেজটি একবার রিফ্রেশ করুন। যদি তবুও লোড না হয়, তাহলে স্ক্রিনে আসা <strong>‘ভোটার তালিকা ফাইল নির্বাচন করুন’</strong> বক্সে ট্যাপ করে আপনার ডিভাইসে সংরক্ষিত সঠিক এক্সেল ফাইলটি (<code>.xlsx</code> বা <code>.xls</code>) দিয়ে দিন।
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>৫. মোবাইলে লেখা খুব ছোট বা বড় লাগছে—কীভাবে ঠিক করব?</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            ডান উপরের মেনু (☰) বাটনে চাপ দিয়ে নিচের দিকে থাকা <strong>‘লেখার আকার’</strong> অংশ থেকে <strong>A-</strong> (ছোট), <strong>A</strong> (স্বাভাবিক) অথবা <strong>A+</strong> (বড়) বাটন ব্যবহার করুন। আপনার সেটিংস পরবর্তীতেও মনে রাখা হবে।
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>৬. কাজ শেষে লগআউট করা কি জরুরি?</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            আপনার ব্যক্তিগত ফোনে লগআউট না করলেও চলবে, যাতে পরের বার দ্রুত ঢুকতে পারেন। তবে অন্য কারও ফোন বা শেয়ার্ড কম্পিউটারে কাজ শেষে সাইডবার মেনু থেকে অবশ্যই <strong>‘লগআউট’</strong> করে বের হোন।
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- শেষ ফ্রেমযুক্ত বার্তা -->
+    <section class="framed-box support-box">
+      <h3>দ্রুত ও নির্ভুল সেবায় আমরা সর্বদা সচেষ্ট</h3>
+      <p>
+        এই ডিজিটাল ভোটার তালিকা সেবাটি সঠিকভাবে ব্যবহারে কোনো কারিগরি সমস্যা বা নতুন পরামর্শ থাকলে আপনার এলাকার দায়িত্বশীল প্রতিনিধির মাধ্যমে আমাদের অবহিত করুন।
+      </p>
+      <a href="index.html" class="hero-btn hero-btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+        এখনই ভোটার তালিকা ব্যবহার শুরু করুন
+      </a>
+    </section>
+
+  </main>
+
+  <!-- উপরে যাওয়ার বাটন -->
+  <button type="button" id="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="উপরে যান" title="উপরে ফিরে যান">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- ==================== ফুটার (অক্ষুণ্ণ) ==================== -->
+  <footer>
+    <div class="dev-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      Developed by <span class="dev-name">মোঃ আকরামুল হক</span>
+    </div>
+    <div class="copyright">
+      © 2026 Youth Jamaat-e-Islami, Dhankhola Union. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- Toast বার্তা -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- লগআউট কনফার্মেশন মডাল (অক্ষুণ্ণ) -->
+  <div class="modal-backdrop" id="logout-modal">
+    <div class="confirm-modal">
+      <div class="confirm-title">লগআউট করতে চান?</div>
+      <div class="confirm-desc">আবার ভোটার তালিকা দেখতে গ্রাম ও পাসওয়ার্ড দিয়ে লগইন করতে হবে।</div>
+      <div class="confirm-actions">
+        <button type="button" class="btn-cancel" onclick="closeLogoutModal()">বাতিল</button>
+        <button type="button" class="btn-danger" onclick="confirmLogout()">লগআউট</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const THEME_KEY = 'voterApp_theme';
+  const FONT_KEY = 'voterApp_font_scale';
+
+  const ICON_SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+  const ICON_MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem(THEME_KEY, theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0f172a' : '#059669');
+    document.querySelectorAll('.theme-icon-slot').forEach(slot => {
+      slot.innerHTML = theme === 'dark' ? ICON_SUN : ICON_MOON;
+    });
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  }
+
+  function applyFontScale(scale) {
+    const clamped = Math.min(1.24, Math.max(0.88, Number(scale) || 1));
+    document.documentElement.style.setProperty('--font-scale', clamped.toFixed(2));
+    localStorage.setItem(FONT_KEY, clamped.toFixed(2));
+  }
+
+  function changeFontSize(delta) {
+    if (delta === 0) {
+      applyFontScale(1);
+      showToast('লেখার আকার স্বাভাবিক করা হয়েছে');
+      return;
+    }
+    const cur = parseFloat(localStorage.getItem(FONT_KEY) || '1');
+    applyFontScale(cur + delta);
+  }
+
+  function updateNetworkIndicator() {
+    const dot = document.getElementById('net-dot');
+    if (!dot) return;
+    const online = navigator.onLine;
+    dot.classList.toggle('offline', !online);
+    dot.title = online ? 'অনলাইন' : 'অফলাইন মোড';
+  }
+
+  function toggleMenu() {
+    document.getElementById('sideMenu').classList.toggle('active');
+    document.getElementById('navOverlay').classList.toggle('active');
+  }
+
+  function openLogoutModal() {
+    if (document.getElementById('sideMenu').classList.contains('active')) toggleMenu();
+    document.getElementById('logout-modal').classList.add('active');
+  }
+
+  function closeLogoutModal() {
+    document.getElementById('logout-modal').classList.remove('active');
+  }
+
+  function confirmLogout() {
+    localStorage.removeItem('voterApp_villageID');
+    localStorage.removeItem('voterApp_pass');
+    localStorage.removeItem('voterApp_gender');
+    window.location.href = 'index.html';
+  }
+
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    item.classList.toggle('open');
+  }
+
+  window.addEventListener('load', () => {
+    applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+    applyFontScale(localStorage.getItem(FONT_KEY) || '1');
+    updateNetworkIndicator();
+
+    window.addEventListener('online', updateNetworkIndicator);
+    window.addEventListener('offline', () => {
+      updateNetworkIndicator();
+      showToast('আপনি এখন অফলাইন মোডে আছেন');
+    });
+  });
+
+  window.addEventListener('scroll', () => {
+    const topBtn = document.getElementById('top-btn');
+    topBtn.style.display = window.scrollY > 380 ? 'inline-flex' : 'none';
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (document.getElementById('sideMenu').classList.contains('active')) toggleMenu();
+      closeLogoutModal();
+    }
+  });
+</script>
+</body>
+</html>
