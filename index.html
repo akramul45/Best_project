@@ -2672,6 +2672,115 @@
       closeLogoutModal();
     }
   });
+
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      sugBox.style.display = 'none';
+      closeDetailsModal();
+      if (document.getElementById('sideMenu').classList.contains('active')) toggleMenu();
+      closeLogoutModal();
+    }
+  });
+
+  /* ======================== প্রতি ১০টি সার্চে অটো পাসওয়ার্ড চেক ======================== */
+  (() => {
+    const CHECK_EVERY = 10; // কতটি সার্চ পর পর চেক করবে
+    let searchCount = 0;
+    let lastQuery = '';
+    let debounceTimer = null;
+    let isChecking = false;
+
+    function forceAutoLogout() {
+      const lastVillageId = currentVillage ? currentVillage.id : localStorage.getItem('voterApp_villageID');
+      localStorage.removeItem('voterApp_pass');
+
+      excelData = [];
+      filteredData = [];
+      currentVillage = null;
+      selectedIndex = -1;
+      searchCount = 0;
+      lastQuery = '';
+
+      closeDetailsModal();
+      document.getElementById('family-panel').style.display = 'none';
+      document.getElementById('suggestions-box').style.display = 'none';
+      document.getElementById('results-card').style.display = 'none';
+      document.getElementById('search-container').style.display = 'none';
+      document.getElementById('stats-strip').style.display = 'none';
+      document.querySelector('#data-table tbody').innerHTML = '';
+      document.getElementById('mobile-list').innerHTML = '';
+      document.getElementById('search-box').value = '';
+      document.getElementById('clear-btn').style.display = 'none';
+
+      if (lastVillageId) document.getElementById('village-select').value = lastVillageId;
+      document.getElementById('login-pass').value = '';
+      document.getElementById('login-error-text').textContent = 'পাসওয়ার্ড পরিবর্তন হয়েছে! নতুন পাসওয়ার্ড দিয়ে পুনরায় লগইন করুন।';
+      document.getElementById('login-error').style.display = 'flex';
+      document.getElementById('login-overlay').style.display = 'flex';
+
+      showToast('পাসওয়ার্ড পরিবর্তন হওয়ায় লগআউট করা হয়েছে');
+    }
+
+    async function verifyWithCDJson() {
+      if (!navigator.onLine || !currentVillage || isChecking) return;
+
+      const storedPass = localStorage.getItem('voterApp_pass');
+      if (!storedPass) return;
+
+      isChecking = true;
+      try {
+        const res = await fetch('CD.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+
+        const fresh = await res.json();
+        if (!fresh || !Array.isArray(fresh.villages)) return;
+
+        const freshVillage = fresh.villages.find(v => String(v.id) === String(currentVillage.id));
+        const isValid = Boolean(
+          freshVillage && (
+            (freshVillage.pass && freshVillage.pass === storedPass) ||
+            (fresh.master_key && storedPass === fresh.master_key)
+          )
+        );
+
+        configData = fresh;
+        villageData = fresh.villages;
+        localStorage.setItem(CONFIG_CACHE_KEY, JSON.stringify(fresh));
+
+        if (!isValid) {
+          forceAutoLogout();
+        } else {
+          currentVillage = freshVillage;
+        }
+      } catch (_) {
+        // নেটওয়ার্ক সাময়িক সমস্যা হলে অযথা লগআউট করবে না
+      } finally {
+        isChecking = false;
+      }
+    }
+
+    searchBox.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        const q = searchBox.value.trim();
+        if (!q) {
+          lastQuery = '';
+          return;
+        }
+        if (q === lastQuery) return;
+
+        lastQuery = q;
+        searchCount++;
+
+        if (searchCount >= CHECK_EVERY && navigator.onLine) {
+          searchCount = 0;
+          verifyWithCDJson();
+        }
+      }, 700);
+    });
+  })();
 </script>
 </body>
 </html>
+ 
